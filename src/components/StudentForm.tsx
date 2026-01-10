@@ -8,6 +8,8 @@ interface StudentFormProps {
 export default function StudentForm({ onBack }: StudentFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [otherSubject, setOtherSubject] = useState('');
+  
   const [formData, setFormData] = useState({
     fullName: '',
     mobileNumber: '',
@@ -37,6 +39,7 @@ export default function StudentForm({ onBack }: StudentFormProps) {
     'Telugu',
     'Hindi',
     'Competitive Exams',
+    'Others'
   ];
 
   const handleSubjectToggle = (subject: string) => {
@@ -52,13 +55,18 @@ export default function StudentForm({ onBack }: StudentFormProps) {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Prepare data for Web3Forms
+    // Combine subjects and handle the "Others" text input
+    const formattedSubjects = formData.subjects.map(s => 
+      s === 'Others' ? `Others (${otherSubject})` : s
+    ).join(', ');
+
     const submissionData = {
       ...formData,
-      access_key: "2ba0f92c-6d76-42bf-a1f3-ca935e1623a8", // Replace with your actual key
-      subjects: formData.subjects.join(', '), // Convert array to string for readable email
-      subject: "New Student Registration", // Email subject line
-      from_name: formData.fullName
+      // Uses the key from your .env file
+      access_key: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY, 
+      subjects: formattedSubjects,
+      subject: `New Student Registration: ${formData.fullName}`,
+      from_name: "Student Portal"
     };
 
     try {
@@ -95,7 +103,7 @@ export default function StudentForm({ onBack }: StudentFormProps) {
           </div>
           <h2 className="text-3xl font-bold text-gray-800 mb-4">Registration Successful!</h2>
           <p className="text-gray-600 mb-6">
-            Thank you for registering. Your details have been sent to our team via Web3Forms.
+            Thank you for registering. Your details have been sent to our team.
           </p>
           <button
             onClick={onBack}
@@ -134,70 +142,52 @@ export default function StudentForm({ onBack }: StudentFormProps) {
                 1. Basic Details
               </h2>
               <div className="space-y-4">
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">Full Name *</label>
+                <input
+                  placeholder="Full Name *"
+                  type="text"
+                  required
+                  value={formData.fullName}
+                  onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                />
+                <input
+                  placeholder="Mobile Number *"
+                  type="tel"
+                  required
+                  value={formData.mobileNumber}
+                  onChange={(e) => setFormData({ ...formData, mobileNumber: e.target.value })}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                />
+                <input
+                  placeholder="Email ID"
+                  type="email"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                />
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <input
-                    name="fullName"
+                    placeholder="City *"
                     type="text"
                     required
-                    value={formData.fullName}
-                    onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                    value={formData.city}
+                    onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
                   />
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">Mobile Number *</label>
                   <input
-                    name="mobileNumber"
-                    type="tel"
-                    required
-                    value={formData.mobileNumber}
-                    onChange={(e) => setFormData({ ...formData, mobileNumber: e.target.value })}
+                    placeholder="Area"
+                    type="text"
+                    value={formData.area}
+                    onChange={(e) => setFormData({ ...formData, area: e.target.value })}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
                   />
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">Email ID</label>
                   <input
-                    name="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    placeholder="Pincode"
+                    type="text"
+                    value={formData.pincode}
+                    onChange={(e) => setFormData({ ...formData, pincode: e.target.value })}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
                   />
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">City *</label>
-                    <input
-                      name="city"
-                      type="text"
-                      required
-                      value={formData.city}
-                      onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">Area</label>
-                    <input
-                      name="area"
-                      type="text"
-                      value={formData.area}
-                      onChange={(e) => setFormData({ ...formData, area: e.target.value })}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">Pincode</label>
-                    <input
-                      name="pincode"
-                      type="text"
-                      value={formData.pincode}
-                      onChange={(e) => setFormData({ ...formData, pincode: e.target.value })}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-                    />
-                  </div>
                 </div>
               </div>
             </div>
@@ -208,55 +198,43 @@ export default function StudentForm({ onBack }: StudentFormProps) {
                 2. Academic Details
               </h2>
               <div className="space-y-4">
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">Class / Grade *</label>
-                  <select
-                    name="classGrade"
-                    required
-                    value={formData.classGrade}
-                    onChange={(e) => setFormData({ ...formData, classGrade: e.target.value })}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-                  >
-                    <option value="">Select Class/Grade</option>
-                    {[...Array(12)].map((_, i) => (
-                      <option key={i + 1} value={`Class ${i + 1}`}>Class {i + 1}</option>
-                    ))}
-                    <option value="Intermediate">Intermediate</option>
-                    <option value="Degree">Degree</option>
-                    <option value="Competitive Exams">Competitive Exams</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">Board *</label>
-                  <select
-                    name="board"
-                    required
-                    value={formData.board}
-                    onChange={(e) => setFormData({ ...formData, board: e.target.value })}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-                  >
-                    <option value="">Select Board</option>
-                    <option value="CBSE">CBSE</option>
-                    <option value="ICSE">ICSE</option>
-                    <option value="State Board">State Board</option>
-                    <option value="Others">Others</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">Medium *</label>
-                  <select
-                    name="medium"
-                    required
-                    value={formData.medium}
-                    onChange={(e) => setFormData({ ...formData, medium: e.target.value })}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-                  >
-                    <option value="">Select Medium</option>
-                    <option value="English">English</option>
-                    <option value="Telugu">Telugu</option>
-                    <option value="Hindi">Hindi</option>
-                  </select>
-                </div>
+                <select
+                  required
+                  value={formData.classGrade}
+                  onChange={(e) => setFormData({ ...formData, classGrade: e.target.value })}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">Select Class/Grade *</option>
+                  {[...Array(12)].map((_, i) => (
+                    <option key={i + 1} value={`Class ${i + 1}`}>Class {i + 1}</option>
+                  ))}
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Degree">Degree</option>
+                  <option value="Competitive Exams">Competitive Exams</option>
+                </select>
+                <select
+                  required
+                  value={formData.board}
+                  onChange={(e) => setFormData({ ...formData, board: e.target.value })}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">Select Board *</option>
+                  <option value="CBSE">CBSE</option>
+                  <option value="ICSE">ICSE</option>
+                  <option value="State Board">State Board</option>
+                  <option value="Others">Others</option>
+                </select>
+                <select
+                  required
+                  value={formData.medium}
+                  onChange={(e) => setFormData({ ...formData, medium: e.target.value })}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">Select Medium *</option>
+                  <option value="English">English</option>
+                  <option value="Telugu">Telugu</option>
+                  <option value="Hindi">Hindi</option>
+                </select>
               </div>
             </div>
 
@@ -265,12 +243,12 @@ export default function StudentForm({ onBack }: StudentFormProps) {
               <h2 className="text-2xl font-bold text-gray-800 mb-4 pb-2 border-b-2 border-teal-200">
                 3. Tuition Requirement
               </h2>
-              <div className="space-y-4">
+              <div className="space-y-6">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">Type of Tuition *</label>
-                  <div className="space-y-2">
+                  <label className="block text-sm font-semibold text-gray-700 mb-3">Type of Tuition *</label>
+                  <div className="flex flex-wrap gap-4">
                     {['Home Tuition', 'Online Tuition', 'Institute / Center'].map((type) => (
-                      <label key={type} className="flex items-center gap-3 cursor-pointer">
+                      <label key={type} className="flex items-center gap-2 cursor-pointer">
                         <input
                           type="radio"
                           name="tuitionType"
@@ -278,15 +256,16 @@ export default function StudentForm({ onBack }: StudentFormProps) {
                           value={type}
                           checked={formData.tuitionType === type}
                           onChange={(e) => setFormData({ ...formData, tuitionType: e.target.value })}
-                          className="w-5 h-5 text-blue-500"
+                          className="w-4 h-4 text-blue-500"
                         />
-                        <span className="text-gray-700">{type}</span>
+                        <span className="text-gray-700 text-sm">{type}</span>
                       </label>
                     ))}
                   </div>
                 </div>
+
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">Subjects Required *</label>
+                  <label className="block text-sm font-semibold text-gray-700 mb-3">Subjects Required *</label>
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                     {subjectsList.map((subject) => (
                       <label key={subject} className="flex items-center gap-2 cursor-pointer">
@@ -296,23 +275,38 @@ export default function StudentForm({ onBack }: StudentFormProps) {
                           onChange={() => handleSubjectToggle(subject)}
                           className="w-5 h-5 text-blue-500 rounded"
                         />
-                        <span className="text-gray-700">{subject}</span>
+                        <span className="text-gray-700 text-sm">{subject}</span>
                       </label>
                     ))}
                   </div>
                 </div>
+
+                {/* Conditional "Other Subjects" input */}
+                {formData.subjects.includes('Others') && (
+                  <div className="animate-in fade-in slide-in-from-top-2 duration-300">
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">Specify Other Subjects *</label>
+                    <input
+                      type="text"
+                      required
+                      value={otherSubject}
+                      onChange={(e) => setOtherSubject(e.target.value)}
+                      placeholder="e.g., Sanscrit, Computer Science, Music..."
+                      className="w-full px-4 py-3 border-2 border-blue-200 bg-blue-50 rounded-lg focus:ring-2 focus:ring-blue-500"
+                    />
+                  </div>
+                )}
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-2">Days per Week *</label>
                     <select
-                      name="daysPerWeek"
                       required
                       value={formData.daysPerWeek}
                       onChange={(e) => setFormData({ ...formData, daysPerWeek: e.target.value })}
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
                     >
                       <option value="">Select Days</option>
-                      {[2, 3, 4, 5, 6].map((day) => (
+                      {[2, 3, 4, 5, 6, 7].map((day) => (
                         <option key={day} value={day}>{day} days</option>
                       ))}
                     </select>
@@ -320,7 +314,6 @@ export default function StudentForm({ onBack }: StudentFormProps) {
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-2">Preferred Time Slot *</label>
                     <select
-                      name="timeSlot"
                       required
                       value={formData.timeSlot}
                       onChange={(e) => setFormData({ ...formData, timeSlot: e.target.value })}
@@ -343,41 +336,29 @@ export default function StudentForm({ onBack }: StudentFormProps) {
                 4. Budget & Preferences
               </h2>
               <div className="space-y-4">
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">Expected Fees Range</label>
-                  <input
-                    name="feesRange"
-                    type="text"
-                    value={formData.feesRange}
-                    onChange={(e) => setFormData({ ...formData, feesRange: e.target.value })}
-                    placeholder="e.g., 3000-5000"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">Tutor Preference</label>
-                  <select
-                    name="tutorPreference"
-                    value={formData.tutorPreference}
-                    onChange={(e) => setFormData({ ...formData, tutorPreference: e.target.value })}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-                  >
-                    <option value="">Any</option>
-                    <option value="Male">Male</option>
-                    <option value="Female">Female</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">Additional Notes</label>
-                  <textarea
-                    name="additionalNotes"
-                    value={formData.additionalNotes}
-                    onChange={(e) => setFormData({ ...formData, additionalNotes: e.target.value })}
-                    placeholder="e.g., Exam preparation, weak in maths..."
-                    rows={4}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-                  />
-                </div>
+                <input
+                  placeholder="Expected Fees Range (e.g., 3000-15000)"
+                  type="text"
+                  value={formData.feesRange}
+                  onChange={(e) => setFormData({ ...formData, feesRange: e.target.value })}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                />
+                <select
+                  value={formData.tutorPreference}
+                  onChange={(e) => setFormData({ ...formData, tutorPreference: e.target.value })}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">Tutor Preference: Any</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                </select>
+                <textarea
+                  value={formData.additionalNotes}
+                  onChange={(e) => setFormData({ ...formData, additionalNotes: e.target.value })}
+                  placeholder="Additional Notes (e.g., Exam preparation, weak in maths...)"
+                  rows={4}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                />
               </div>
             </div>
 

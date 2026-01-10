@@ -6,7 +6,7 @@ interface LandingPageProps {
 }
 
 export default function LandingPage({ onSelectRole }: LandingPageProps) {
-  const subjects = ['Maths', 'Science', 'Physics', 'Chemistry', 'Biology', 'English', 'Hindi', 'Telugu'];
+  const subjects = ['Maths', 'Science', 'Physics', 'Chemistry', 'Biology', 'English', 'Hindi', 'Telugu','History', 'Social Studies', 'Computer Science', 'Economics', 'Accountancy', ];
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
@@ -25,9 +25,9 @@ export default function LandingPage({ onSelectRole }: LandingPageProps) {
         {/* Brand Header */}
         <header className="relative z-20 p-6 max-w-7xl mx-auto w-full">
           <div className="flex items-center gap-3">
-            <img src={logo} alt="AnsTutorials Logo" className="h-12 w-auto drop-shadow-md" />
+            <img src={logo} alt="A&STutorials Logo" className="h-12 w-auto drop-shadow-md" />
             <span className="text-2xl font-bold tracking-tight text-white drop-shadow-lg">
-              Ans<span className="text-blue-400">Tutorials</span>
+              A&S<span className="text-blue-400">Tutorials</span>
             </span>
           </div>
         </header>
@@ -143,7 +143,7 @@ export default function LandingPage({ onSelectRole }: LandingPageProps) {
                 Your destination for quality learning. We connect expertise with curiosity to build a brighter future for every student.
               </p>
               <div className="flex flex-col gap-4">
-                <a href="tel:+919876543210" className="flex items-center gap-3 hover:text-white transition-colors">
+                <a href="tel:+919010398905" className="flex items-center gap-3 hover:text-white transition-colors">
                   <Phone className="w-4 h-4" /> <span className="text-sm">+91 90103 98905</span>
                 </a>
                 <a href="mailto:anstutorials050325@gmail.com" className="flex items-center gap-3 hover:text-white transition-colors">
